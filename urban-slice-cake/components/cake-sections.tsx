@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Icon } from "@/components/icons";
 import { flavours, occasions, orderingFacts, signatures, whatsapp } from "@/lib/site";
+import flavourDetail from "@/public/flavour-detail.jpg";
 
 /** `swipe` turns the tiles into a sideways carousel on phones. */
 export function OccasionGrid({ swipe = false }: { swipe?: boolean }) {
@@ -49,6 +50,7 @@ export function SignatureSection({ id, titleId }: { id?: string; titleId: string
             <div className="showcase-image" data-cursor="Enquire">
               <Image
                 src={signature.image}
+                placeholder="blur"
                 alt={signature.alt}
                 fill
                 sizes={i === 0 ? "(max-width: 900px) 90vw, 46vw" : "(max-width: 900px) 42vw, 24vw"}
@@ -74,7 +76,8 @@ export function FlavourSection({ copy, className = "" }: { copy: string; classNa
       <div className="flavour-feature">
         <div className="flavour-photo">
           <Image
-            src="/flavour-detail.jpg"
+            src={flavourDetail}
+            placeholder="blur"
             alt="Close-up of a blue cream cake topped with grapes, strawberries, chocolate and wafer rolls"
             fill
             sizes="(max-width: 900px) 88vw, 42vw"

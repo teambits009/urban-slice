@@ -4,7 +4,11 @@ import { ViewTransition } from "react";
 import { FlavourSection, OccasionGrid, OrderingSection, SignatureSection } from "@/components/cake-sections";
 import { Icon } from "@/components/icons";
 import { LogoLink, SiteHeader } from "@/components/site-header";
+import { VisitMap } from "@/components/visit-map";
 import { orderMessage, site, whatsapp } from "@/lib/site";
+import heroCake from "@/public/hero-cake.jpg";
+import shopFront from "@/public/shop-front.jpg";
+import team from "@/public/team.jpg";
 
 const links = [
   { href: "/catalogue", label: "Our cakes" },
@@ -54,10 +58,12 @@ export default function Home() {
             <div className="hero-photo">
               <Image
                 className="hero-image"
-                src="/hero-cake.jpg"
+                src={heroCake}
                 alt="Tall white cake with a milk chocolate drip, topped with red grapes, chocolate pieces and wafer rolls"
                 fill
-                preload
+                placeholder="blur"
+                loading="eager"
+                fetchPriority="high"
                 sizes="(max-width: 900px) 100vw, 50vw"
               />
             </div>
@@ -81,7 +87,8 @@ export default function Home() {
             <div className="feature-photo">
               <div className="feature-image-wrap">
                 <Image
-                  src="/shop-front.jpg"
+                  src={shopFront}
+                  placeholder="blur"
                   alt="Two Urban Slice team members holding a cake outside the shop in South B"
                   fill
                   sizes={FEATURE_SIZES}
@@ -120,7 +127,8 @@ export default function Home() {
             <div className="feature-photo">
               <div className="feature-image-wrap">
                 <Image
-                  src="/team.jpg"
+                  src={team}
+                  placeholder="blur"
                   alt="Six members of the Urban Slice team in branded shirts inside the shop"
                   fill
                   sizes={FEATURE_SIZES}
@@ -170,14 +178,7 @@ export default function Home() {
                 Get directions <Icon name="arrow-up-right" size={16} />
               </a>
             </div>
-            <iframe
-              className="visit-map"
-              src={site.mapEmbed}
-              title="Map showing Zanzibar Road, South B, Nairobi"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <VisitMap />
           </section>
 
           <section className="contact section-wrap" id="contact">

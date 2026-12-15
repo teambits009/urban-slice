@@ -14,7 +14,7 @@ export function LogoLink({ href, footer = false }: { href: string; footer?: bool
         src={logo}
         alt="Urban Slice Cakes — Above the Best"
         sizes="136px"
-        preload={!footer}
+        loading={footer ? "lazy" : "eager"}
       />
     </Link>
   );

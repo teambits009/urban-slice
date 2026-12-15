@@ -6,6 +6,7 @@ import { FlavourSection, OccasionGrid, OrderingSection, SignatureSection } from 
 import { Icon } from "@/components/icons";
 import { LogoLink, SiteHeader } from "@/components/site-header";
 import { site, whatsapp } from "@/lib/site";
+import cakeCounter from "@/public/cake-counter.jpg";
 
 export const metadata: Metadata = {
   title: "Cake Catalogue",
@@ -47,10 +48,12 @@ export default function Catalogue() {
             </div>
             <div className="catalogue-hero-image">
               <Image
-                src="/cake-counter.jpg"
+                src={cakeCounter}
                 alt="Chocolate and peach cakes lined up on the Urban Slice counter"
                 fill
-                preload
+                placeholder="blur"
+                loading="eager"
+                fetchPriority="high"
                 sizes="(max-width: 900px) 110vw, 50vw"
               />
             </div>

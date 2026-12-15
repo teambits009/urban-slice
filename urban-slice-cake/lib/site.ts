@@ -4,6 +4,9 @@ import birthday from "@/public/occasion-birthday.webp";
 import corporate from "@/public/occasion-corporate.webp";
 import graduation from "@/public/occasion-graduation.webp";
 import wedding from "@/public/occasion-wedding.webp";
+import blueDrip from "@/public/signature-blue-drip.jpg";
+import cherryDrip from "@/public/signature-cherry-drip.jpg";
+import grapeDrip from "@/public/signature-grape-drip.jpg";
 
 export const site = {
   name: "Urban Slice Cakes",
@@ -105,19 +108,19 @@ export const signatures = [
   {
     name: "Blue Drip",
     copy: "Sky-blue cream and a chocolate drip, piled high with grapes, strawberries and chocolates.",
-    image: "/signature-blue-drip.jpg",
+    image: blueDrip,
     alt: "Blue cream cake with a chocolate drip, topped with green grapes, strawberries, chocolate and a gold Happy Birthday topper",
   },
   {
     name: "Grape & Chocolate",
     copy: "Textured white cream with a chocolate drip, red and green grapes and chocolate hearts.",
-    image: "/signature-grape-drip.jpg",
+    image: grapeDrip,
     alt: "Textured white cake with a chocolate drip, red and green grapes, chocolate hearts and a gold Happy Birthday topper",
   },
   {
     name: "Cherry Red",
     copy: "A glossy red drip with cherries, red chocolate and gold pearls, and your message on top.",
-    image: "/signature-cherry-drip.jpg",
+    image: cherryDrip,
     alt: "White cream cake with a red drip, cherries, red chocolate, gold pearls and a piped birthday message",
   },
 ];

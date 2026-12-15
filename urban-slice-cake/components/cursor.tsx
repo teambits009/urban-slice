@@ -50,7 +50,7 @@ export function Cursor() {
         } else if (node.closest(".button, .header-order")) {
           el.dataset.state = "button";
         } else {
-          el.dataset.state = node.closest("a, summary") ? "link" : "idle";
+          el.dataset.state = node.closest("a, button, summary") ? "link" : "idle";
         }
       };
 
