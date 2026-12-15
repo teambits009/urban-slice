@@ -63,7 +63,7 @@ export default function Catalogue() {
               </h2>
               <p>Choose an occasion to start planning a cake that feels like yours. Ask us about sizing and availability.</p>
             </div>
-            <OccasionGrid catalogue />
+            <OccasionGrid />
           </section>
 
           <SignatureSection titleId="catalogue-signature-title" />

@@ -2,61 +2,27 @@ import Image from "next/image";
 import { Icon } from "@/components/icons";
 import { flavours, occasions, orderingFacts, signatures, whatsapp } from "@/lib/site";
 
-const CARD_SIZES = "(max-width: 760px) 86vw, (max-width: 1020px) 44vw, 30vw";
-const pad = (value: number) => String(value).padStart(2, "0");
-
-function Card({
-  label,
-  message,
-  image,
-  alt,
-  number,
-  name,
-  copy,
-  action,
-}: {
-  label?: string;
-  message: string;
-  image: string;
-  alt: string;
-  number: string;
-  name: string;
-  copy: string;
-  action: string;
-}) {
-  return (
-    <a className="occasion-card" aria-label={label} {...whatsapp(message)}>
-      <div className="occasion-image" data-cursor="Enquire">
-        <Image src={image} alt={alt} fill sizes={CARD_SIZES} />
-      </div>
-      <div className="occasion-card-copy">
-        <span className="occasion-number">{number}</span>
-        <h3>{name}</h3>
-        <p>{copy}</p>
-        <span className="occasion-card-action">
-          {action} <Icon name="arrow-up-right" size={15} />
-        </span>
-      </div>
-    </a>
-  );
-}
-
-/** `swipe` turns the grid into a sideways carousel on phones. */
-export function OccasionGrid({ catalogue = false, swipe = false }: { catalogue?: boolean; swipe?: boolean }) {
+/** `swipe` turns the tiles into a sideways carousel on phones. */
+export function OccasionGrid({ swipe = false }: { swipe?: boolean }) {
   return (
     <div className={swipe ? "occasion-grid occasion-swipe" : "occasion-grid"}>
-      {occasions.map((occasion, i) => (
-        <Card
+      {occasions.map((occasion) => (
+        <a
           key={occasion.name}
-          label={catalogue ? occasion.label : undefined}
-          message={`Hello Urban Slice, I’d like ${occasion.request}. Could you share more details?`}
-          image={occasion.image}
-          alt={occasion.alt}
-          number={`${pad(i + 1)} / ${pad(occasions.length)}`}
-          name={occasion.name}
-          copy={occasion.copy}
-          action="MAKE AN ENQUIRY"
-        />
+          className={`occasion-card occasion-${occasion.tone}`}
+          {...whatsapp(`Hello Urban Slice, I’d like ${occasion.request}. Could you share more details?`)}
+        >
+          <div className="occasion-card-copy">
+            <h3>{occasion.name}</h3>
+            <p>{occasion.copy}</p>
+            <span className="occasion-card-action">
+              {occasion.action} <Icon name="arrow-up-right" size={15} />
+            </span>
+          </div>
+          <div className="occasion-image" data-cursor="Enquire">
+            <Image src={occasion.image} alt={occasion.alt} sizes="(max-width: 760px) 90vw, (max-width: 1020px) 48vw, 42vw" />
+          </div>
+        </a>
       ))}
     </div>
   );

@@ -1,3 +1,10 @@
+import anniversary from "@/public/occasion-anniversary.webp";
+import babyShower from "@/public/occasion-baby-shower.webp";
+import birthday from "@/public/occasion-birthday.webp";
+import corporate from "@/public/occasion-corporate.webp";
+import graduation from "@/public/occasion-graduation.webp";
+import wedding from "@/public/occasion-wedding.webp";
+
 export const site = {
   name: "Urban Slice Cakes",
   url: "https://urbanslicecakes.com",
@@ -40,51 +47,57 @@ export const orderingFacts = [
 export const occasions = [
   {
     name: "Birthdays",
+    tone: "birthday",
     request: "a birthday cake",
-    label: "Enquire about birthday cakes",
-    copy: "Make their day unforgettable with a cake made just for them.",
-    image: "/occasion-birthday.jpg",
+    action: "Ask about birthday cakes",
+    copy: "Their name and your message, piped on top by hand.",
+    image: birthday,
     alt: "White birthday cake with a chocolate drip, cream rosettes, gold pearls and a piped birthday message",
   },
   {
-    name: "Graduation",
-    request: "a graduation cake",
-    label: "Enquire about graduation cakes",
-    copy: "Celebrate every late night, big dream, and well-earned milestone.",
-    image: "/occasion-graduation.jpg",
-    alt: "Cream cake piped with glossy chocolate swirls and topped with gold-brushed chocolate discs",
-  },
-  {
     name: "Weddings",
+    tone: "wedding",
     request: "a wedding cake",
-    label: "Enquire about wedding cakes",
-    copy: "A beautiful centrepiece for the beginning of your forever.",
-    image: "/occasion-wedding.jpg",
+    action: "Ask about wedding cakes",
+    copy: "Tall, clean and elegant, with soft piping and touches of gold.",
+    image: wedding,
     alt: "Tall white cake with a dark chocolate drip, piped cream, gold pearls and a small gold plaque",
   },
   {
-    name: "Corporate",
-    request: "a cake for a corporate event",
-    label: "Enquire about corporate cakes",
-    copy: "Bring the team together with something worth celebrating.",
-    image: "/occasion-corporate.jpg",
-    alt: "Chocolate cake with piped chocolate rosettes and a dark chocolate drip",
+    name: "Graduation",
+    tone: "graduation",
+    request: "a graduation cake",
+    action: "Ask about graduation cakes",
+    copy: "Something rich for the late nights that got them here.",
+    image: graduation,
+    alt: "Chocolate cake with piped chocolate rosettes, gold sprinkles and a dark chocolate drip",
   },
   {
     name: "Baby showers",
+    tone: "baby-shower",
     request: "a baby shower cake",
-    label: "Enquire about baby shower cakes",
-    copy: "Welcome a little one with a cake full of sweetness.",
-    image: "/occasion-baby-shower.jpg",
+    action: "Ask about baby shower cakes",
+    copy: "Soft colours, piped edges and a little sparkle.",
+    image: babyShower,
     alt: "Peach and white striped cake with piped rosettes and silver pearls",
   },
   {
+    name: "Corporate",
+    tone: "corporate",
+    request: "a cake for a corporate event",
+    action: "Ask about corporate cakes",
+    copy: "Tell us how many people, and we’ll plan around them.",
+    image: corporate,
+    alt: "Dark chocolate cake covered in chocolate shavings with coffee-coloured cream rosettes",
+  },
+  {
     name: "Anniversaries",
+    tone: "anniversary",
     request: "an anniversary cake",
-    label: "Enquire about anniversary cakes",
-    copy: "Toast to every year, every memory, and all the years ahead.",
-    image: "/occasion-anniversary.jpg",
-    alt: "White cream cake with red chocolate pieces, cherries and gold pearls",
+    action: "Ask about anniversary cakes",
+    copy: "Red, white and made to be shared by two. Or twenty.",
+    image: anniversary,
+    alt: "White cream cake with a red drip, red chocolate pieces, cherries and gold pearls",
   },
 ];
 
