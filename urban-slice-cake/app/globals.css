@@ -178,6 +178,8 @@ a {
 
 .header-order {
   border: 1px solid var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
   align-items: center;
   gap: 12px;
   padding: 13px 17px;
@@ -695,6 +697,12 @@ a {
 .desktop-nav {
   gap: 23px;
   margin-left: 54px;
+}
+
+@media (max-width: 1020px) {
+  .desktop-nav {
+    margin-left: 0;
+  }
 }
 
 .flavour-section {
