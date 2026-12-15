@@ -1,9 +1,11 @@
 export const site = {
   name: "Urban Slice Cakes",
+  url: "https://urbanslicecakes.com",
   email: "support@urbanslicecakes.com",
   phone: "+254 745 104 413",
   phoneHref: "tel:+254745104413",
   whatsapp: "254745104413",
+  map: "https://www.google.com/maps/dir/?api=1&destination=Zanzibar+Rd%2C+South+B%2C+Nairobi",
   instagram: "https://www.instagram.com/urban.slicecakes/",
   facebook: "https://www.facebook.com/urban.slicecakes/",
 } as const;
@@ -30,7 +32,7 @@ export const orderingFacts = [
   },
   {
     title: "Pick up or get it delivered",
-    copy: "Collect from South B, Zanzibar Road, or have it delivered within Nairobi. We’ll confirm the fee for your area.",
+    copy: "Collect from South B, Zanzibar Road, where we’re open 24/7, or have it delivered within Nairobi. We’ll confirm the fee for your area.",
   },
 ];
 

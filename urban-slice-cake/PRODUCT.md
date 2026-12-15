@@ -18,7 +18,7 @@ Warm, thoughtful, refined.
 
 ## Design Direction
 
-Based on https://canva-preview.vercel.app/: cream background, deep wine hero with a gold line drawing of the Nairobi skyline and the cake photo beside the headline, never behind it, Georgia and Arial type, terracotta headings and photo cards. Approved departures: text is never below 12px, the logo's pink marks primary buttons, flavours are a list beside one photo, and orders go through WhatsApp.
+Based on https://canva-preview.vercel.app/: cream background, deep wine dark sections with soft gold accents, a hero with a gold line drawing of the Nairobi skyline and the cake photo beside the headline, never behind it, Bodoni Moda headlines with Figtree text, terracotta headings and photo cards. Approved departures: text is never below 12px, the logo's pink marks primary buttons, flavours are a list beside one photo, and orders go through WhatsApp.
 
 ## Design Principles
 

@@ -21,6 +21,15 @@ const jsonLd = {
   name: site.name,
   email: site.email,
   telephone: site.phone,
+  url: site.url,
+  image: `${site.url}/hero-cake.jpg`,
+  hasMap: site.map,
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "00:00",
+    closes: "23:59",
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "South B, Zanzibar Road",
@@ -51,7 +60,7 @@ export default function Home() {
           />
         </div>
         <div className="hero-content">
-          <p className="eyebrow light">HANDMADE IN NAIROBI, KENYA</p>
+          <p className="eyebrow light">HANDMADE IN NAIROBI · OPEN 24/7</p>
           <h1>
             CAKES{" "}
             <em>THE URBAN WAY</em>
@@ -162,7 +171,12 @@ export default function Home() {
             South B, Zanzibar Road
             <br />
             Nairobi, Kenya
+            <br />
+            <strong>Open 24 hours, 7 days a week</strong>
           </p>
+          <a className="social-link" href={site.map} target="_blank" rel="noopener noreferrer">
+            Get directions <Icon name="arrow-up-right" size={15} />
+          </a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.phoneHref}>{site.phone}</a>
           <a className="social-link" href={site.facebook} target="_blank" rel="noopener noreferrer">

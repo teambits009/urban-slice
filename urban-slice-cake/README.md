@@ -15,7 +15,7 @@ Before deploying, run `npm run lint` and `npm run build`.
 
 ## Update the content
 
-- **Contact details, occasions, signature cakes, flavours and ordering information:** `lib/site.ts`
+- **Web address, map link, contact details, occasions, signature cakes, flavours and ordering information:** `lib/site.ts`
 - **Homepage and catalogue wording:** `app/page.tsx` and `app/catalogue/page.tsx`
 - **Photos:** replace the files in `public`, keeping the same names, and update the matching `alt` text in `lib/site.ts`
 - **Colours and layout:** `app/globals.css`
