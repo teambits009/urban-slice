@@ -4,136 +4,120 @@ export const site = {
   phone: "+254 745 104 413",
   phoneHref: "tel:+254745104413",
   whatsapp: "254745104413",
-  street: "South B, Zanzibar Road",
-  city: "Nairobi, Kenya",
   instagram: "https://www.instagram.com/urban.slicecakes/",
   facebook: "https://www.facebook.com/urban.slicecakes/",
 } as const;
 
-export type Topping = "berry" | "citrus" | "shard" | "dollop" | "petal" | "mango";
+/** Link props that open a WhatsApp chat with the message already written. */
+export function whatsapp(message: string) {
+  return {
+    href: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`,
+    target: "_blank",
+    rel: "noopener noreferrer",
+  };
+}
 
-export type Flavour = {
-  id: string;
-  name: string;
-  note: string;
-  sponge: string;
-  filling: string;
-  icing: string;
-  shine: string;
-  toppings: [Topping, Topping, Topping];
-};
+export const orderMessage = "Hello Urban Slice, I'd love to order a cake.";
 
-export const flavours: Flavour[] = [
+export const orderingFacts = [
   {
-    id: "strawberry",
-    name: "Strawberry",
-    note: "Bright, sweet berry notes.",
-    sponge: "#8f2f00",
-    filling: "#ffe100",
-    icing: "#ff5a8c",
-    shine: "#ff9dbb",
-    toppings: ["shard", "dollop", "berry"],
+    title: "Give us 24 hours",
+    copy: "Order at least a day ahead. For weddings and tiered cakes, the earlier you message us the better.",
   },
   {
-    id: "vanilla",
-    name: "Vanilla",
-    note: "Soft, mellow and timeless.",
-    sponge: "#f0c25c",
-    filling: "#ffffff",
-    icing: "#fff3cf",
-    shine: "#ffffff",
-    toppings: ["dollop", "berry", "dollop"],
+    title: "Get your quote on WhatsApp",
+    copy: "The price depends on size and design. Tell us what you have in mind and we’ll confirm it before you commit.",
   },
   {
-    id: "chocolate",
-    name: "Chocolate",
-    note: "Deep cocoa richness with a smooth finish.",
-    sponge: "#b5541c",
-    filling: "#f7d9b0",
-    icing: "#7a2f10",
-    shine: "#b3623a",
-    toppings: ["shard", "dollop", "shard"],
-  },
-  {
-    id: "red-velvet",
-    name: "Red velvet",
-    note: "Gentle cocoa with a delicate tang.",
-    sponge: "#d3122c",
-    filling: "#fff6ea",
-    icing: "#ffffff",
-    shine: "#ffdfe4",
-    toppings: ["berry", "dollop", "berry"],
-  },
-  {
-    id: "lemon",
-    name: "Lemon",
-    note: "Fresh citrus with a light finish.",
-    sponge: "#ffc93d",
-    filling: "#ffffff",
-    icing: "#ffe94a",
-    shine: "#fffbd0",
-    toppings: ["citrus", "dollop", "citrus"],
-  },
-  {
-    id: "marble",
-    name: "Marble",
-    note: "A beautiful swirl of vanilla and chocolate.",
-    sponge: "#f0cf8e",
-    filling: "#7a2f10",
-    icing: "#8f4420",
-    shine: "#c98258",
-    toppings: ["shard", "dollop", "dollop"],
-  },
-  {
-    id: "pistachio-rose",
-    name: "Pistachio rose",
-    note: "Toasty pistachio with a delicate floral finish.",
-    sponge: "#93b13a",
-    filling: "#ffc2d4",
-    icing: "#d3e48a",
-    shine: "#f2fac6",
-    toppings: ["petal", "dollop", "petal"],
-  },
-  {
-    id: "coconut-mango",
-    name: "Coconut mango",
-    note: "Juicy mango layered with soft coconut cream.",
-    sponge: "#ffa51f",
-    filling: "#ffe100",
-    icing: "#ffffff",
-    shine: "#ffeec2",
-    toppings: ["mango", "dollop", "mango"],
-  },
-  {
-    id: "salted-caramel",
-    name: "Salted caramel",
-    note: "Buttery caramel balanced with a little sea salt.",
-    sponge: "#f2cf8a",
-    filling: "#fff3cf",
-    icing: "#d9741a",
-    shine: "#ffb866",
-    toppings: ["shard", "dollop", "shard"],
+    title: "Pick up or get it delivered",
+    copy: "Collect from South B, Zanzibar Road, or have it delivered within Nairobi. We’ll confirm the fee for your area.",
   },
 ];
 
 export const occasions = [
-  { id: "birthday", name: "Birthdays", label: "Birthday", note: "Make their day unforgettable with a cake made just for them." },
-  { id: "graduation", name: "Graduations", label: "Graduation", note: "Celebrate every late night, big dream and well-earned milestone." },
-  { id: "wedding", name: "Weddings", label: "Wedding", note: "A beautiful centrepiece for the beginning of your forever." },
-  { id: "corporate", name: "Corporate", label: "Corporate event", note: "Bring the team together with something worth celebrating." },
-  { id: "baby-shower", name: "Baby showers", label: "Baby shower", note: "Welcome a little one with a cake full of sweetness." },
-  { id: "anniversary", name: "Anniversaries", label: "Anniversary", note: "Toast to every year, every memory and all the years ahead." },
-] as const;
+  {
+    name: "Birthdays",
+    request: "a birthday cake",
+    label: "Enquire about birthday cakes",
+    copy: "Make their day unforgettable with a cake made just for them.",
+    image: "/occasion-birthday.jpg",
+    alt: "White birthday cake with a chocolate drip, cream rosettes, gold pearls and a piped birthday message",
+  },
+  {
+    name: "Graduation",
+    request: "a graduation cake",
+    label: "Enquire about graduation cakes",
+    copy: "Celebrate every late night, big dream, and well-earned milestone.",
+    image: "/occasion-graduation.jpg",
+    alt: "Cream cake piped with glossy chocolate swirls and topped with gold-brushed chocolate discs",
+  },
+  {
+    name: "Weddings",
+    request: "a wedding cake",
+    label: "Enquire about wedding cakes",
+    copy: "A beautiful centrepiece for the beginning of your forever.",
+    image: "/occasion-wedding.jpg",
+    alt: "Tall white cake with a dark chocolate drip, piped cream, gold pearls and a small gold plaque",
+  },
+  {
+    name: "Corporate",
+    request: "a cake for a corporate event",
+    label: "Enquire about corporate cakes",
+    copy: "Bring the team together with something worth celebrating.",
+    image: "/occasion-corporate.jpg",
+    alt: "Chocolate cake with piped chocolate rosettes and a dark chocolate drip",
+  },
+  {
+    name: "Baby showers",
+    request: "a baby shower cake",
+    label: "Enquire about baby shower cakes",
+    copy: "Welcome a little one with a cake full of sweetness.",
+    image: "/occasion-baby-shower.jpg",
+    alt: "Peach and white striped cake with piped rosettes and silver pearls",
+  },
+  {
+    name: "Anniversaries",
+    request: "an anniversary cake",
+    label: "Enquire about anniversary cakes",
+    copy: "Toast to every year, every memory, and all the years ahead.",
+    image: "/occasion-anniversary.jpg",
+    alt: "White cream cake with red chocolate pieces, cherries and gold pearls",
+  },
+];
 
-export const designs = [
-  { id: "botanical", name: "Botanical Edit", note: "A garden-inspired showstopper, finished with edible blooms and painterly leaves." },
-  { id: "midnight", name: "Midnight Cocoa", note: "Deep chocolate, satin ganache and a little edible gold for the after-dark cake lover." },
-  { id: "sculpted", name: "Sculpted Celebration", note: "A modern silhouette with hand-shaped details in warm, expressive colour." },
-] as const;
+export const signatures = [
+  {
+    name: "Blue Drip",
+    copy: "Sky-blue cream and a chocolate drip, piled high with grapes, strawberries and chocolates.",
+    image: "/signature-blue-drip.jpg",
+    alt: "Blue cream cake with a chocolate drip, topped with green grapes, strawberries, chocolate and a gold Happy Birthday topper",
+  },
+  {
+    name: "Grape & Chocolate",
+    copy: "Textured white cream with a chocolate drip, red and green grapes and chocolate hearts.",
+    image: "/signature-grape-drip.jpg",
+    alt: "Textured white cake with a chocolate drip, red and green grapes, chocolate hearts and a gold Happy Birthday topper",
+  },
+  {
+    name: "Cherry Red",
+    copy: "A glossy red drip with cherries, red chocolate and gold pearls, and your message on top.",
+    image: "/signature-cherry-drip.jpg",
+    alt: "White cream cake with a red drip, cherries, red chocolate, gold pearls and a piped birthday message",
+  },
+];
 
-export type OccasionId = (typeof occasions)[number]["id"];
-export type DesignId = (typeof designs)[number]["id"];
-
-export function whatsappLink(message: string) {
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
-}
+export const flavours = [
+  "Chocolate",
+  "Black forest",
+  "White forest",
+  "Vanilla",
+  "Red velvet",
+  "Strawberry",
+  "Lemon",
+  "Marble",
+  "Mocha",
+  "Blueberry",
+  "Pistachio rose",
+  "Coconut mango",
+  "Salted caramel",
+];

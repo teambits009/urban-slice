@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-15T14:55:29.892Z",
+        "reason": "Matches the approved design at canva-preview.vercel.app, which the user asked to copy exactly"
+      }
+    ]
+  }
+}

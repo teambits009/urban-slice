@@ -6,27 +6,27 @@ brand
 
 ## Users
 
-People in Nairobi planning a birthday, graduation, wedding, corporate event, baby shower or anniversary, mostly on their phones. They want to see what Urban Slice Cakes can make and start an order quickly.
+People in Nairobi planning a birthday, graduation, wedding, corporate event, baby shower or anniversary.
 
 ## Product Purpose
 
-Show the bakery's character and turn visitors into WhatsApp enquiries that already include the occasion, flavour, date and number of guests. Price, sizing and availability are confirmed by the team on WhatsApp.
+Show the cakes, signature collections and flavours, and turn visitors into WhatsApp enquiries.
 
 ## Brand Personality
 
-Bold, playful, generous. The logo leads: pink icing, yellow, orange and chocolate, with a city skyline at night.
+Warm, thoughtful, refined.
 
-## Anti-references
+## Design Direction
 
-The generic bakery site: beige background, italic serif headings and identical photo cards.
+Based on https://canva-preview.vercel.app/: cream background, deep wine hero with a gold line drawing of the Nairobi skyline and the cake photo beside the headline, never behind it, Georgia and Arial type, terracotta headings and photo cards. Approved departures: text is never below 12px, the logo's pink marks primary buttons, flavours are a list beside one photo, and orders go through WhatsApp.
 
 ## Design Principles
 
-- Let people play with the cake before asking them to order it.
-- Every path leads to one clear action: a WhatsApp message.
-- Show real cakes only. Illustrations must look like illustrations.
+- Keep the approved look when adding anything new.
+- Let the cake photography lead. Use only photos of cakes Urban Slice made, and caption them as what they show.
+- Every card leads to one clear action: an enquiry.
 - Never publish prices, reviews or promises the bakery has not confirmed.
 
 ## Accessibility & Inclusion
 
-Target WCAG 2.2 AA: keyboard access throughout, visible focus, 4.5:1 body contrast and a reduced-motion alternative for every animation.
+Keyboard access throughout, descriptive alt text and a reduced-motion alternative for every animation.
