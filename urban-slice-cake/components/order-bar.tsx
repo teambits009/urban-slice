@@ -18,7 +18,7 @@ export function OrderBar() {
       setVisible(showing.size === 0);
     });
     document
-      .querySelectorAll("main .button-accent, .contact, .catalogue-enquiry, .site-footer")
+      .querySelectorAll(".hero, main .button-accent, .contact, .catalogue-enquiry, .site-footer")
       .forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
