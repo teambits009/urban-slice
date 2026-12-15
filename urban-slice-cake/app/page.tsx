@@ -89,7 +89,6 @@ export default function Home() {
               </div>
             </div>
             <div className="feature-copy">
-              <p className="eyebrow">A CAKE FOR EVERY KIND OF DAY</p>
               <h2>
                 We have something for <em>every occasion.</em>
               </h2>
@@ -105,13 +104,12 @@ export default function Home() {
 
           <section className="occasion-section" id="occasions">
             <div className="collection-heading">
-              <p className="eyebrow">MADE TO MAKE THE MOMENT</p>
               <h2>
                 Our <em>cake collection.</em>
               </h2>
               <p>Find the perfect centrepiece for the moments you want to remember.</p>
             </div>
-            <OccasionGrid />
+            <OccasionGrid swipe />
           </section>
 
           <SignatureSection id="signature" titleId="signature-title" />
@@ -130,7 +128,6 @@ export default function Home() {
               </div>
             </div>
             <div className="feature-copy">
-              <p className="eyebrow">GOOD CAKE, GOOD COMPANY</p>
               <h2 id="team-title">
                 Meet the people behind <em>every slice.</em>
               </h2>
@@ -158,7 +155,6 @@ export default function Home() {
 
           <section className="visit" id="visit" aria-labelledby="visit-title">
             <div className="visit-copy">
-              <p className="eyebrow light">COME AND SEE US</p>
               <h2 id="visit-title">
                 Find us in <em>South B.</em>
               </h2>
@@ -186,7 +182,6 @@ export default function Home() {
 
           <section className="contact section-wrap" id="contact">
             <div>
-              <p className="eyebrow">LET’S MAKE SOMETHING SPECIAL</p>
               <h2>
                 Tell us what
                 <br />

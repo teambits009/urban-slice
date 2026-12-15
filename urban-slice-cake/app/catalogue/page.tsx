@@ -58,7 +58,6 @@ export default function Catalogue() {
 
           <section className="occasion-section catalogue-cakes" id="cakes">
             <div className="collection-heading">
-              <p className="eyebrow">MADE TO MAKE THE MOMENT</p>
               <h2>
                 Find your <em>cake.</em>
               </h2>
@@ -67,7 +66,7 @@ export default function Catalogue() {
             <OccasionGrid catalogue />
           </section>
 
-          <SignatureSection titleId="catalogue-signature-title" className="catalogue-signatures" />
+          <SignatureSection titleId="catalogue-signature-title" />
 
           <FlavourSection
             className="catalogue-flavours"
@@ -77,7 +76,6 @@ export default function Catalogue() {
           <OrderingSection />
 
           <section className="catalogue-enquiry" aria-labelledby="catalogue-enquiry-title">
-            <p className="eyebrow light">MADE JUST FOR YOU</p>
             <h2 id="catalogue-enquiry-title">
               Have a cake in <em>mind?</em>
             </h2>

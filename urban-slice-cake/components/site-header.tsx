@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DesktopNav, HeaderShell, MobileMenu, type NavLink } from "@/components/header-nav";
 import { Icon } from "@/components/icons";
+import { OrderBar } from "@/components/order-bar";
 import { orderMessage, whatsapp } from "@/lib/site";
 import logo from "@/public/logo.jpeg";
 
@@ -31,17 +32,20 @@ export function SiteHeader({
   mobileLinks?: NavLink[];
 }) {
   return (
-    <HeaderShell>
-      <LogoLink href={home} />
-      <DesktopNav label={`${name} navigation`} links={links} />
-      <a className="header-order" {...whatsapp(orderMessage)}>
-        Order a cake <Icon name="arrow-up-right" size={15} />
-      </a>
-      <MobileMenu name={name} links={mobileLinks}>
-        <a className="mobile-menu-order" {...whatsapp(orderMessage)}>
+    <>
+      <HeaderShell>
+        <LogoLink href={home} />
+        <DesktopNav label={`${name} navigation`} links={links} />
+        <a className="header-order" {...whatsapp(orderMessage)}>
           Order a cake <Icon name="arrow-up-right" size={15} />
         </a>
-      </MobileMenu>
-    </HeaderShell>
+        <MobileMenu name={name} links={mobileLinks}>
+          <a className="mobile-menu-order" {...whatsapp(orderMessage)}>
+            Order a cake <Icon name="arrow-up-right" size={15} />
+          </a>
+        </MobileMenu>
+      </HeaderShell>
+      <OrderBar />
+    </>
   );
 }

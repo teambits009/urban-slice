@@ -6,7 +6,6 @@ const CARD_SIZES = "(max-width: 760px) 86vw, (max-width: 1020px) 44vw, 30vw";
 const pad = (value: number) => String(value).padStart(2, "0");
 
 function Card({
-  className = "occasion-card",
   label,
   message,
   image,
@@ -16,7 +15,6 @@ function Card({
   copy,
   action,
 }: {
-  className?: string;
   label?: string;
   message: string;
   image: string;
@@ -27,7 +25,7 @@ function Card({
   action: string;
 }) {
   return (
-    <a className={className} aria-label={label} {...whatsapp(message)}>
+    <a className="occasion-card" aria-label={label} {...whatsapp(message)}>
       <div className="occasion-image" data-cursor="Enquire">
         <Image src={image} alt={alt} fill sizes={CARD_SIZES} />
       </div>
@@ -43,9 +41,10 @@ function Card({
   );
 }
 
-export function OccasionGrid({ catalogue = false }: { catalogue?: boolean }) {
+/** `swipe` turns the grid into a sideways carousel on phones. */
+export function OccasionGrid({ catalogue = false, swipe = false }: { catalogue?: boolean; swipe?: boolean }) {
   return (
-    <div className="occasion-grid">
+    <div className={swipe ? "occasion-grid occasion-swipe" : "occasion-grid"}>
       {occasions.map((occasion, i) => (
         <Card
           key={occasion.name}
@@ -63,29 +62,40 @@ export function OccasionGrid({ catalogue = false }: { catalogue?: boolean }) {
   );
 }
 
-export function SignatureSection({ id, titleId, className = "" }: { id?: string; titleId: string; className?: string }) {
+export function SignatureSection({ id, titleId }: { id?: string; titleId: string }) {
   return (
-    <section className={`occasion-section signature-section ${className}`.trim()} id={id} aria-labelledby={titleId}>
-      <div className="collection-heading">
-        <p className="eyebrow">A LITTLE MORE UNEXPECTED</p>
-        <h2 id={titleId}>
-          Meet our <em>signature collections.</em>
-        </h2>
-        <p>Distinctive designs with their own point of view, made to feel like yours.</p>
-      </div>
-      <div className="occasion-grid">
+    <section className="signature-section" id={id} aria-labelledby={titleId}>
+      <div className="showcase">
+        <div className="showcase-heading">
+          <h2 id={titleId}>
+            Meet our <em>signature collections.</em>
+          </h2>
+          <p>Distinctive designs with their own point of view, made to feel like yours.</p>
+        </div>
         {signatures.map((signature, i) => (
-          <Card
+          <a
             key={signature.name}
-            className="occasion-card signature-card"
-            message={`Hello Urban Slice, I’m interested in the ${signature.name} cake. Could you share more about the design and availability?`}
-            image={signature.image}
-            alt={signature.alt}
-            number={`SIGNATURE Nº ${pad(i + 1)}`}
-            name={signature.name}
-            copy={signature.copy}
-            action="ENQUIRE ABOUT THIS DESIGN"
-          />
+            className={i === 0 ? "showcase-item showcase-lead" : "showcase-item"}
+            {...whatsapp(
+              `Hello Urban Slice, I’m interested in the ${signature.name} cake. Could you share more about the design and availability?`,
+            )}
+          >
+            <div className="showcase-image" data-cursor="Enquire">
+              <Image
+                src={signature.image}
+                alt={signature.alt}
+                fill
+                sizes={i === 0 ? "(max-width: 900px) 90vw, 46vw" : "(max-width: 900px) 42vw, 24vw"}
+              />
+            </div>
+            <div className="showcase-copy">
+              <h3>{signature.name}</h3>
+              <p>{signature.copy}</p>
+              <span className="showcase-action">
+                Ask about this cake <Icon name="arrow-up-right" size={15} />
+              </span>
+            </div>
+          </a>
         ))}
       </div>
     </section>
@@ -106,7 +116,6 @@ export function FlavourSection({ copy, className = "" }: { copy: string; classNa
         </div>
         <div>
           <div className="flavour-heading">
-            <p className="eyebrow light">A LITTLE SOMETHING TO SAVOUR</p>
             <h2>
               Choose your <em>flavour.</em>
             </h2>

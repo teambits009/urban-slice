@@ -14,6 +14,7 @@
   --accent-light: #ff82aa;
   --wine: #2c0f1a;
   --gold: #ecc792;
+  --berry: #8a2345;
   --serif: var(--font-bodoni), Georgia, serif;
   --sans: var(--font-figtree), sans-serif;
   --header-height: 100px;
@@ -167,10 +168,6 @@ a {
 
 .nav-indicator[data-visible=true] {
   opacity: 1;
-}
-
-.text-link:hover {
-  color: #9b684d;
 }
 
 .header-order:hover {
@@ -351,6 +348,10 @@ a {
   padding-right: 12%;
 }
 
+.contact h2 em {
+  color: var(--berry);
+}
+
 .contact h2 {
   font: 400 clamp(39px,5vw,62px)/1.06 var(--serif);
   letter-spacing: -1.5px;
@@ -389,10 +390,6 @@ a {
   max-width: 520px;
 }
 
-.feature-copy .eyebrow {
-  margin-bottom: 20px;
-}
-
 .feature-copy h2 {
   letter-spacing: -.025em;
   color: var(--ink);
@@ -402,7 +399,7 @@ a {
 }
 
 .feature-copy h2 em {
-  color: #a76d45;
+  color: var(--berry);
 }
 
 .feature-copy>p:not(.eyebrow) {
@@ -425,7 +422,7 @@ a {
 }
 
 .text-link:hover {
-  color: #a96431;
+  color: var(--berry);
 }
 
 .occasion-section {
@@ -439,10 +436,6 @@ a {
   margin: 0 auto 48px;
 }
 
-.collection-heading .eyebrow {
-  margin-bottom: 15px;
-}
-
 .collection-heading h2 {
   font: 400 clamp(42px,5.3vw,68px)/1.05 var(--serif);
   letter-spacing: -.025em;
@@ -450,7 +443,7 @@ a {
 }
 
 .collection-heading h2 em {
-  color: #a76d45;
+  color: var(--berry);
 }
 
 .collection-heading>p:last-child {
@@ -496,7 +489,10 @@ a {
 }
 
 .occasion-card-copy {
+  flex-direction: column;
+  flex: 1;
   padding: 22px 24px 24px;
+  display: flex;
 }
 
 .occasion-number {
@@ -520,7 +516,8 @@ a {
 }
 
 .occasion-card-action {
-  color: #9a5e30;
+  margin-top: auto;
+  color: var(--berry);
   letter-spacing: .11em;
   border-top: 1px solid #ded8cf;
   justify-content: space-between;
@@ -565,10 +562,6 @@ a {
   padding-top: 105px;
   padding-bottom: 105px;
   display: grid;
-}
-
-.contact .eyebrow {
-  margin-bottom: 19px;
 }
 
 .contact-details {
@@ -831,10 +824,6 @@ a {
   margin: 0 auto 42px;
 }
 
-.flavour-heading .eyebrow {
-  margin-bottom: 15px;
-}
-
 .flavour-heading h2 {
   font: 400 clamp(42px, 5.3vw, 68px)/1.05 var(--serif);
   letter-spacing: -.025em;
@@ -898,7 +887,7 @@ a {
 }
 
 .catalogue-hero h1 em {
-  color: #a76d45;
+  color: var(--berry);
   font-weight: 400;
 }
 
@@ -941,16 +930,6 @@ a {
 
 .catalogue-cakes .occasion-image {
   aspect-ratio: .94;
-}
-
-.catalogue-cakes .occasion-card-copy {
-  flex-direction: column;
-  flex: 1;
-  display: flex;
-}
-
-.catalogue-cakes .occasion-card-action {
-  margin-top: auto;
 }
 
 .catalogue-enquiry {
@@ -1149,6 +1128,7 @@ a {
     .visit-copy>*,
     .contact>*,
     .catalogue-enquiry>*,
+    .showcase>*,
     .occasion-card,
     .ordering-list>* {
       animation: linear backwards rise;
@@ -1192,11 +1172,13 @@ a {
   }
 }
 
-.occasion-image img {
+.occasion-image img,
+.showcase-image img {
   transition: transform var(--slow) var(--ease);
 }
 
 .occasion-card-action svg,
+.showcase-action svg,
 .text-link svg,
 .header-order svg,
 .contact-cta svg,
@@ -1210,11 +1192,13 @@ a {
 }
 
 @media (hover:hover) {
-  .occasion-card:hover .occasion-image img {
+  .occasion-card:hover .occasion-image img,
+  .showcase-item:hover .showcase-image img {
     transform: scale(1.05);
   }
 
   .occasion-card:hover .occasion-card-action svg,
+  .showcase-item:hover .showcase-action svg,
   .text-link:hover svg,
   .header-order:hover svg,
   .contact-cta:hover svg,
@@ -1390,18 +1374,216 @@ a {
   }
 }
 
-.signature-section .occasion-image {
-  aspect-ratio: .82;
+.signature-section {
+  background: var(--cream);
+  padding: 112px 8%;
 }
 
-.signature-section .occasion-card-copy {
-  flex-direction: column;
-  flex: 1;
-  display: flex;
+.showcase {
+  grid-template-rows: auto 1fr 1fr;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 36px 6%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
 }
 
-.signature-section .occasion-card-action {
-  margin-top: auto;
+.showcase-heading {
+  grid-area: 1/2;
+  padding-bottom: 8px;
+}
+
+.showcase-heading h2 {
+  font: 400 clamp(42px,4.8vw,66px)/1.05 var(--serif);
+  letter-spacing: -.025em;
+  margin: 0 0 18px;
+}
+
+.showcase-heading h2 em {
+  color: var(--berry);
+}
+
+.showcase-heading p {
+  color: #6e675f;
+  max-width: 420px;
+  margin: 0;
+  font: 16px/1.7 var(--sans);
+}
+
+.showcase-item {
+  grid-template-columns: 46% 1fr;
+  align-items: center;
+  gap: 28px;
+  display: grid;
+}
+
+.showcase-image {
+  background: #dedbd1;
+  height: 100%;
+  min-height: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+.showcase-image img {
+  object-fit: cover;
+}
+
+.showcase-copy h3 {
+  margin: 0 0 10px;
+  font: 500 30px/1.12 var(--serif);
+  letter-spacing: -.015em;
+}
+
+.showcase-copy p {
+  color: #6e675f;
+  margin: 0 0 18px;
+  font: 15px/1.65 var(--sans);
+}
+
+.showcase-action {
+  color: var(--berry);
+  align-items: center;
+  gap: 10px;
+  font: 700 14px/1 var(--sans);
+  display: inline-flex;
+}
+
+.showcase-lead {
+  color: #fff;
+  grid-area: 1/1/-1/auto;
+  grid-template-columns: 1fr;
+  position: relative;
+}
+
+.showcase-lead .showcase-image {
+  min-height: 720px;
+}
+
+.showcase-lead .showcase-copy {
+  pointer-events: none;
+  background: linear-gradient(#2c0f1a00, #2c0f1ad9 45%, #2c0f1af2);
+  padding: 110px 36px 34px;
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.showcase-lead h3 {
+  font-size: clamp(36px,3.6vw,50px);
+}
+
+.showcase-lead p {
+  color: #f0e6e0;
+  max-width: 400px;
+}
+
+.showcase-lead .showcase-action {
+  color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .signature-section {
+    padding: 72px 7%;
+  }
+
+  .showcase {
+    grid-template-rows: none;
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .showcase-heading,
+  .showcase-lead {
+    grid-area: auto;
+  }
+
+  .showcase-item:not(.showcase-lead) {
+    grid-template-columns: 42% 1fr;
+    gap: 20px;
+  }
+
+  .showcase-image {
+    aspect-ratio: .82;
+    height: auto;
+    min-height: 0;
+  }
+
+  .showcase-lead .showcase-image {
+    min-height: 0;
+  }
+
+  .showcase-lead .showcase-copy {
+    padding: 90px 24px 26px;
+  }
+
+  .showcase-copy h3 {
+    font-size: 25px;
+  }
+
+  .showcase-lead h3 {
+    font-size: 36px;
+  }
+
+  .showcase-copy p {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+}
+
+/* Phones: swipe through the occasions, with the next card peeking in. */
+@media (max-width: 760px) {
+  .occasion-swipe {
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 14px;
+    margin: 0 -8.15%;
+    padding: 6px 7vw;
+    scroll-padding: 0 7vw;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .showcase-lead .showcase-image {
+    aspect-ratio: .66;
+  }
+
+  .occasion-swipe .occasion-card {
+    scroll-snap-align: start;
+    flex: 0 0 76vw;
+  }
+}
+
+.order-bar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .order-bar {
+    color: #fff;
+    background: var(--accent);
+    z-index: 15;
+    opacity: 0;
+    letter-spacing: .04em;
+    border-radius: 999px;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 28px;
+    font: 700 15px/1 var(--sans);
+    transition: opacity var(--quick), translate var(--smooth) var(--ease);
+    display: flex;
+    position: fixed;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    left: 50%;
+    translate: -50% 90px;
+    box-shadow: 0 12px 30px #2c0f1a59;
+  }
+
+  .order-bar[data-visible=true] {
+    opacity: 1;
+    translate: -50%;
+  }
 }
 
 .team-feature {
@@ -1413,10 +1595,6 @@ a {
 }
 
 @media (max-width:760px) {
-  .signature-section .occasion-image {
-    aspect-ratio: .82;
-  }
-
   .team-feature .feature-photo {
     aspect-ratio: 1.5;
   }
@@ -1727,17 +1905,6 @@ a {
   color: var(--gold);
 }
 
-@media (min-width: 761px) and (max-width: 1020px) {
-  .signature-section .occasion-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .signature-section .occasion-card-copy {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-}
-
 @media (max-width: 900px) {
   .flavour-feature {
     grid-template-columns: 1fr;
@@ -1802,6 +1969,7 @@ a {
   width: 100%;
   height: 100%;
   min-height: 420px;
+  filter: sepia(.45) saturate(.55) hue-rotate(-18deg);
   display: block;
 }
 
