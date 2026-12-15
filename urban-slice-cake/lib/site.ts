@@ -6,6 +6,7 @@ export const site = {
   phoneHref: "tel:+254745104413",
   whatsapp: "254745104413",
   map: "https://www.google.com/maps/dir/?api=1&destination=Zanzibar+Rd%2C+South+B%2C+Nairobi",
+  mapEmbed: "https://www.google.com/maps?q=Zanzibar+Rd%2C+South+B%2C+Nairobi&z=16&output=embed",
   instagram: "https://www.instagram.com/urban.slicecakes/",
   facebook: "https://www.facebook.com/urban.slicecakes/",
 } as const;

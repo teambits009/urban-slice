@@ -7,9 +7,9 @@ import { orderMessage, site, whatsapp } from "@/lib/site";
 
 const links = [
   { href: "/catalogue", label: "Our cakes" },
-  { href: "#signature", label: "Signature" },
   { href: "#flavours", label: "Flavours" },
   { href: "#story", label: "Our story" },
+  { href: "#visit", label: "Find us" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -154,6 +154,34 @@ export default function Home() {
 
       <OrderingSection />
 
+      <section className="visit" id="visit" aria-labelledby="visit-title">
+        <div className="visit-copy">
+          <p className="eyebrow light">COME AND SEE US</p>
+          <h2 id="visit-title">
+            Find us in <em>South B.</em>
+          </h2>
+          <address>
+            Urban Slice Cakes
+            <br />
+            Zanzibar Road, South B
+            <br />
+            Nairobi, Kenya
+          </address>
+          <p className="visit-hours">Open 24 hours, 7 days a week</p>
+          <a className="button button-accent" href={site.map} target="_blank" rel="noopener noreferrer">
+            Get directions <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+        <iframe
+          className="visit-map"
+          src={site.mapEmbed}
+          title="Map showing Zanzibar Road, South B, Nairobi"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </section>
+
       <section className="contact section-wrap" id="contact">
         <div>
           <p className="eyebrow">LET’S MAKE SOMETHING SPECIAL</p>
@@ -166,16 +194,6 @@ export default function Home() {
         <div className="contact-details">
           <a className="contact-cta" {...whatsapp(orderMessage)}>
             Message us on WhatsApp <Icon name="arrow-up-right" size={17} />
-          </a>
-          <p>
-            South B, Zanzibar Road
-            <br />
-            Nairobi, Kenya
-            <br />
-            <strong>Open 24 hours, 7 days a week</strong>
-          </p>
-          <a className="social-link" href={site.map} target="_blank" rel="noopener noreferrer">
-            Get directions <Icon name="arrow-up-right" size={15} />
           </a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.phoneHref}>{site.phone}</a>
