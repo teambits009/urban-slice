@@ -1,7 +1,6 @@
 const paths = {
   "arrow-up-right": ["M7 7h10v10", "M7 17 17 7"],
   "arrow-right": ["M5 12h14", "m12 5 7 7-7 7"],
-  menu: ["M4 5h16", "M4 12h16", "M4 19h16"],
 };
 
 export function Icon({ name, size }: { name: keyof typeof paths; size: number }) {

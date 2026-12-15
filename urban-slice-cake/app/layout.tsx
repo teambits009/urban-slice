@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Figtree } from "next/font/google";
 import { site } from "@/lib/site";
+import { Cursor } from "@/components/cursor";
 import "./globals.css";
 
 // Without the "opsz" axis Bodoni loads its sturdy text cut; the display cut’s thin strokes disappear on screen.
@@ -38,7 +39,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bodoni.variable} ${figtree.variable}`} data-scroll-behavior="smooth">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <Cursor />
+      </body>
     </html>
   );
 }

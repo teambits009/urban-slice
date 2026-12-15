@@ -28,7 +28,7 @@ function Card({
 }) {
   return (
     <a className={className} aria-label={label} {...whatsapp(message)}>
-      <div className="occasion-image">
+      <div className="occasion-image" data-cursor="Enquire">
         <Image src={image} alt={alt} fill sizes={CARD_SIZES} />
       </div>
       <div className="occasion-card-copy">
