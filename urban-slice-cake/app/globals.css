@@ -143,14 +143,15 @@ a {
 }
 
 .desktop-nav a {
-  color: #585e53;
+  color: var(--wine);
+  font-weight: 600;
   padding: 14px 0;
   transition: color var(--quick);
 }
 
 .desktop-nav a:hover,
 .desktop-nav a[aria-current] {
-  color: var(--ink);
+  color: var(--berry);
 }
 
 .nav-indicator {
@@ -171,13 +172,14 @@ a {
 }
 
 .header-order:hover {
-  border-color: var(--wine);
-  background: var(--wine);
-  color: #fff;
+  border-color: var(--berry);
+  background: var(--berry);
 }
 
 .header-order {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--wine);
+  background: var(--wine);
+  color: #fff;
   font-weight: 700;
   white-space: nowrap;
   align-items: center;
@@ -1463,7 +1465,9 @@ a {
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-right: -10px;
+  background: var(--wine);
+  color: #fff;
+  border-radius: 50%;
   -webkit-tap-highlight-color: transparent;
   list-style: none;
   display: grid;
@@ -1562,7 +1566,7 @@ a {
 }
 
 .mobile-menu-panel .mobile-menu-order {
-  background: var(--accent);
+  background: var(--wine);
   color: #fff;
   border: 0;
   border-radius: 999px;
