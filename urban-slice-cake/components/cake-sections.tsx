@@ -1,12 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { flavours, occasions, orderingFacts, signatures, whatsapp } from "@/lib/site";
-import flavourDetail from "@/public/flavour-detail.jpg";
+import flavourCounter from "@/public/flavour-counter.jpg";
 
-/** `swipe` turns the tiles into a sideways carousel on phones. */
-export function OccasionGrid({ swipe = false }: { swipe?: boolean }) {
+export function OccasionGrid() {
   return (
-    <div className={swipe ? "occasion-grid occasion-swipe" : "occasion-grid"}>
+    <div className="occasion-grid">
       {occasions.map((occasion) => (
         <a
           key={occasion.name}
@@ -34,10 +34,11 @@ export function SignatureSection({ id, titleId }: { id?: string; titleId: string
     <section className="signature-section" id={id} aria-labelledby={titleId}>
       <div className="showcase">
         <div className="showcase-heading">
-          <h2 id={titleId}>
-            Meet our <em>signature collections.</em>
-          </h2>
+          <h2 id={titleId}>Meet our signature collections.</h2>
           <p>Distinctive designs with their own point of view, made to feel like yours.</p>
+          <Link className="text-link" href="/catalogue#cakes">
+            See more of our cakes <Icon name="arrow-up-right" size={16} />
+          </Link>
         </div>
         {signatures.map((signature, i) => (
           <a
@@ -76,18 +77,16 @@ export function FlavourSection({ copy, className = "" }: { copy: string; classNa
       <div className="flavour-feature">
         <div className="flavour-photo">
           <Image
-            src={flavourDetail}
+            src={flavourCounter}
             placeholder="blur"
-            alt="Close-up of a blue cream cake topped with grapes, strawberries, chocolate and wafer rolls"
+            alt="Chocolate cake with a dark drip on the shop counter, with peach and chocolate cakes behind it"
             fill
             sizes="(max-width: 900px) 88vw, 42vw"
           />
         </div>
         <div>
           <div className="flavour-heading">
-            <h2>
-              Choose your <em>flavour.</em>
-            </h2>
+            <h2>Choose your flavour.</h2>
             <p>{copy}</p>
           </div>
           <ul className="flavour-list">
@@ -113,9 +112,7 @@ export function OrderingSection() {
   return (
     <section className="ordering-section" id="ordering" aria-labelledby="ordering-title">
       <div className="collection-heading">
-        <h2 id="ordering-title">
-          Before you <em>order.</em>
-        </h2>
+        <h2 id="ordering-title">Before you order.</h2>
       </div>
       <dl className="ordering-list">
         {orderingFacts.map((fact) => (

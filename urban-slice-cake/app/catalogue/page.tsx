@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { FlavourSection, OccasionGrid, OrderingSection, SignatureSection } from "@/components/cake-sections";
+import { CakeGallery } from "@/components/cake-gallery";
+import { FlavourSection, OrderingSection } from "@/components/cake-sections";
 import { Icon } from "@/components/icons";
 import { LogoLink, SiteHeader } from "@/components/site-header";
 import { site, whatsapp } from "@/lib/site";
@@ -64,12 +65,10 @@ export default function Catalogue() {
               <h2>
                 Find your <em>cake.</em>
               </h2>
-              <p>Choose an occasion to start planning a cake that feels like yours. Ask us about sizing and availability.</p>
+              <p>See one you like? Tap it to ask us about it on WhatsApp. Want different colours, toppings or a message? Just say.</p>
             </div>
-            <OccasionGrid />
+            <CakeGallery />
           </section>
-
-          <SignatureSection titleId="catalogue-signature-title" />
 
           <FlavourSection
             className="catalogue-flavours"

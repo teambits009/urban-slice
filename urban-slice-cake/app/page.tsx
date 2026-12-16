@@ -6,6 +6,7 @@ import { Icon } from "@/components/icons";
 import { LogoLink, SiteHeader } from "@/components/site-header";
 import { VisitMap } from "@/components/visit-map";
 import { orderMessage, site, whatsapp } from "@/lib/site";
+import contactCake from "@/public/contact-cake.webp";
 import heroCake from "@/public/hero-cake.jpg";
 import shopFront from "@/public/shop-front.jpg";
 import team from "@/public/team.jpg";
@@ -116,7 +117,7 @@ export default function Home() {
               </h2>
               <p>Find the perfect centrepiece for the moments you want to remember.</p>
             </div>
-            <OccasionGrid swipe />
+            <OccasionGrid />
           </section>
 
           <SignatureSection id="signature" titleId="signature-title" />
@@ -136,9 +137,7 @@ export default function Home() {
               </div>
             </div>
             <div className="feature-copy">
-              <h2 id="team-title">
-                Meet the people behind <em>every slice.</em>
-              </h2>
+              <h2 id="team-title">Meet the people behind every slice.</h2>
               <p>
                 Come and say hello at our shop on Zanzibar Road, South B, or send us a message and we&apos;ll help you plan your
                 cake.
@@ -181,26 +180,26 @@ export default function Home() {
             <VisitMap />
           </section>
 
-          <section className="contact section-wrap" id="contact">
-            <div>
-              <h2>
-                Tell us what
-                <br />
-                you&apos;re <em>celebrating.</em>
+          <section className="contact" id="contact" aria-labelledby="contact-title">
+            <div className="contact-copy">
+              <h2 id="contact-title">
+                Tell us what you’re <em>celebrating.</em>
               </h2>
+              <p>Send us the date, the number of guests and any ideas you have. We&apos;ll take it from there.</p>
+              <a className="button button-accent button-wine" {...whatsapp(orderMessage)}>
+                Order on WhatsApp <Icon name="arrow-right" size={16} />
+              </a>
+              <div className="contact-details">
+                <a href={site.phoneHref}>{site.phone}</a>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
             </div>
-            <div className="contact-details">
-              <a className="contact-cta" {...whatsapp(orderMessage)}>
-                Message us on WhatsApp <Icon name="arrow-up-right" size={17} />
-              </a>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-              <a href={site.phoneHref}>{site.phone}</a>
-              <a className="social-link" href={site.facebook} target="_blank" rel="noopener noreferrer">
-                Follow us on Facebook <Icon name="arrow-up-right" size={15} />
-              </a>
-              <a className="social-link" href={site.instagram} target="_blank" rel="noopener noreferrer">
-                Follow @urban.slicecakes on Instagram <Icon name="arrow-up-right" size={15} />
-              </a>
+            <div className="contact-cake">
+              <Image
+                src={contactCake}
+                alt="White cake with a chocolate drip, topped with grapes, chocolate hearts and wafer rolls"
+                sizes="(max-width: 900px) 84vw, 44vw"
+              />
             </div>
           </section>
 
