@@ -1873,7 +1873,6 @@ iframe.visit-map {
 .occasion-card {
   --cake: 88%;
   --sink: -8%;
-  --shift: 0;
   color: var(--text, var(--ink));
   background: var(--tile);
   flex-direction: column;
@@ -1927,7 +1926,6 @@ iframe.visit-map {
   max-width: none;
   height: auto;
   margin-bottom: var(--sink);
-  translate: var(--shift);
 }
 
 @media (hover:hover) {
@@ -1951,8 +1949,8 @@ iframe.visit-map {
   --tile: var(--wine);
   --text: #fff;
   --link: var(--gold);
-  --cake: 62%;
-  --sink: -5%;
+  --cake: 74%;
+  --sink: -33%;
 }
 
 .occasion-graduation {
@@ -1961,27 +1959,25 @@ iframe.visit-map {
 }
 
 .occasion-baby-shower {
-  --tile: #f7e3da;
-  --link: var(--berry);
-  --cake: 116%;
-  --sink: -34%;
+  --tile: #bcc8b4;
+  --link: #6d1633;
+  --cake: 98%;
+  --sink: -26%;
 }
 
 .occasion-corporate {
   --tile: #d3b09a;
   --link: #5c122b;
-  --cake: 108%;
-  --sink: -11%;
+  --cake: 92%;
+  --sink: -10%;
 }
 
-/* The cherries lead; the cake runs off the right edge. */
 .occasion-anniversary {
   --tile: var(--berry);
   --text: #fff;
   --link: var(--gold);
-  --cake: 158%;
-  --sink: -64%;
-  --shift: 34%;
+  --cake: 92%;
+  --sink: 5%;
 }
 
 @media (min-width: 1021px) {
@@ -2039,11 +2035,6 @@ iframe.visit-map {
 
   .occasion-card {
     min-height: 450px;
-  }
-
-  .occasion-wedding {
-    --cake: 58%;
-    --sink: -16%;
   }
 
   /* Swipe sideways, with the next tile peeking in. */

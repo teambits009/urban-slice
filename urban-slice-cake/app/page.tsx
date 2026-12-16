@@ -115,7 +115,7 @@ export default function Home() {
               <h2>
                 Our <em>cake collection.</em>
               </h2>
-              <p>Find the perfect centrepiece for the moments you want to remember.</p>
+              <p>What are you celebrating? Tap an occasion to ask us about it on WhatsApp.</p>
             </div>
             <OccasionGrid />
           </section>
