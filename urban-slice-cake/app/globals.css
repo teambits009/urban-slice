@@ -1045,11 +1045,50 @@ a {
   scale: .9;
 }
 
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+.cursor-ripple {
+  opacity: 0;
+  border: 3px solid var(--ring);
+  width: 150px;
+  height: 150px;
+}
+
+/* A fingertip hides a small ring, so the touch version is wider and in the brand colours. */
+.cursor[data-input=touch] {
+  --ring: var(--accent);
+  --tint: #d42f6a24;
+}
+
+.cursor[data-input=touch][data-tone=dark] {
+  --ring: var(--gold);
+  --tint: #ecc79233;
+}
+
+.cursor[data-input=touch] .cursor-ring {
+  background: var(--tint);
+  border-width: 2px;
+  width: 78px;
+  height: 78px;
+}
+
+.cursor[data-input=touch] .cursor-label {
+  top: var(--lift);
+  left: var(--shift);
+}
+
+@media (prefers-reduced-motion:no-preference) {
   .cursor {
     display: block;
   }
 
+  /* The ring and ripple answer a tap, so the browser's grey flash isn't needed. */
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   /* The "Enquire" disc stands in for the pointer, but only while the disc is really showing. */
   body:has(.cursor[data-state=label]) [data-cursor] {
     cursor: none;
