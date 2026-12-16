@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
+import { SwipeRow } from "@/components/swipe-row";
 import { flavours, occasions, orderingFacts, signatures, whatsapp } from "@/lib/site";
 import flavourCounter from "@/public/flavour-counter.jpg";
 
 export function OccasionGrid() {
   return (
-    <div className="occasion-grid">
+    <SwipeRow className="occasion-grid">
       {occasions.map((occasion) => (
         <a
           key={occasion.name}
@@ -25,7 +26,7 @@ export function OccasionGrid() {
           </div>
         </a>
       ))}
-    </div>
+    </SwipeRow>
   );
 }
 

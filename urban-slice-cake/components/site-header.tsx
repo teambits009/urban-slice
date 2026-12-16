@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DesktopNav, HeaderShell, MobileMenu, type NavLink } from "@/components/header-nav";
 import { Icon } from "@/components/icons";
 import { OrderBar } from "@/components/order-bar";
+import { Reveal } from "@/components/reveal";
 import { orderMessage, whatsapp } from "@/lib/site";
 import logo from "@/public/logo.jpeg";
 
@@ -46,6 +47,7 @@ export function SiteHeader({
         </MobileMenu>
       </HeaderShell>
       <OrderBar />
+      <Reveal />
     </>
   );
 }
