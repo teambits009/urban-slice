@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Urban Way | Urban Slice Cakes",
     description,
+    url: "./",
     type: "website",
     locale: "en_KE",
     siteName: "Urban Slice Cakes",
