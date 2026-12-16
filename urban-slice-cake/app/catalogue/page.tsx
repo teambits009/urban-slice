@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import { ViewTransition } from "react";
 import { CakeGallery } from "@/components/cake-gallery";
@@ -9,10 +9,26 @@ import { SiteHeader } from "@/components/site-header";
 import { site, whatsapp } from "@/lib/site";
 import cakeLineup from "@/public/cake-lineup.webp";
 
-export const metadata: Metadata = {
-  title: "Cake Catalogue",
-  description: "Explore handmade celebration cakes and flavours from Urban Slice Cakes in Nairobi.",
-};
+const description = "Explore handmade celebration cakes and flavours from Urban Slice Cakes in Nairobi.";
+
+export async function generateMetadata(_props: PageProps<"/catalogue">, parent: ResolvingMetadata): Promise<Metadata> {
+  const { openGraph } = await parent;
+
+  return {
+    title: "Cake Catalogue",
+    description,
+    openGraph: {
+      title: "Cake Catalogue | Urban Slice Cakes",
+      description,
+      url: "/catalogue",
+      type: "website",
+      locale: "en_KE",
+      siteName: site.name,
+      // A page's own sharing details replace the layout's, so the homepage cake has to be passed on.
+      images: openGraph?.images,
+    },
+  };
+}
 
 const links = [
   { href: "#cakes", label: "Cakes" },
