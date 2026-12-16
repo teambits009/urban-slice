@@ -10,7 +10,8 @@ import grapeDrip from "@/public/signature-grape-drip.jpg";
 
 export const site = {
   name: "Urban Slice Cakes",
-  url: "https://urbanslicecakes.com",
+  // Vercel supplies the address the site is really served from, including a custom domain once one is added.
+  url: `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "urbanslicecakes.com"}`,
   email: "support@urbanslicecakes.com",
   phone: "+254 745 104 413",
   phoneHref: "tel:+254745104413",
