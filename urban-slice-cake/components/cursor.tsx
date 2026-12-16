@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 const ENABLED = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
-const DARK = ".hero-content, .flavour-section, .quote-band, .visit-copy, .catalogue-enquiry";
+const DARK = ".hero-content, .flavour-section, .quote-band, .visit-copy, .catalogue-enquiry, .site-footer";
 
 /** A soft ring that trails the normal pointer. Mouse only; clicks always go to the page beneath. */
 export function Cursor() {

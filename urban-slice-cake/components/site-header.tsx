@@ -7,15 +7,15 @@ import { Reveal } from "@/components/reveal";
 import { orderMessage, whatsapp } from "@/lib/site";
 import logo from "@/public/logo.jpeg";
 
-export function LogoLink({ href, footer = false }: { href: string; footer?: boolean }) {
+function LogoLink({ href }: { href: string }) {
   return (
-    <Link className={footer ? "brand-logo-link footer-logo-link" : "brand-logo-link"} href={href} aria-label="Urban Slice Cakes home">
+    <Link className="brand-logo-link" href={href} aria-label="Urban Slice Cakes home">
       <Image
-        className={footer ? "brand-logo footer-logo" : "brand-logo"}
+        className="brand-logo"
         src={logo}
         alt="Urban Slice Cakes — Above the Best"
         sizes="136px"
-        loading={footer ? "lazy" : "eager"}
+        loading="eager"
       />
     </Link>
   );

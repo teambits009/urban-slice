@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ViewTransition } from "react";
 import { CakeGallery } from "@/components/cake-gallery";
 import { FlavourSection, OrderingSection } from "@/components/cake-sections";
 import { Icon } from "@/components/icons";
-import { LogoLink, SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { site, whatsapp } from "@/lib/site";
-import cakeCounter from "@/public/cake-counter.jpg";
+import cakeLineup from "@/public/cake-lineup.webp";
 
 export const metadata: Metadata = {
   title: "Cake Catalogue",
@@ -31,31 +31,23 @@ export default function Catalogue() {
       />
       <ViewTransition enter="page-enter" exit="page-exit" default="none">
         <main className="catalogue-page">
-          <section className="catalogue-hero section-wrap" aria-labelledby="catalogue-title">
+          <section className="catalogue-hero" aria-labelledby="catalogue-title">
             <div className="catalogue-hero-copy">
-              <p className="eyebrow">THE URBAN SLICE CAKE CATALOGUE</p>
               <h1 id="catalogue-title">
-                A cake for
-                <br />
-                <em>every kind of moment.</em>
+                A cake for <em>every kind of moment.</em>
               </h1>
-              <p>Handmade in Nairobi and finished with care, our cakes are made for the days you want to remember.</p>
-              <div className="catalogue-hero-actions">
-                <a className="button button-accent" href="#cakes">
-                  Browse the cakes <Icon name="arrow-right" size={16} />
-                </a>
-                <span className="catalogue-hero-note">MADE WITH CARE IN NAIROBI</span>
-              </div>
+              <p>Handmade in Nairobi and finished with care, for the days you want to remember.</p>
+              <a className="button button-accent button-wine" href="#cakes">
+                Browse the cakes <Icon name="arrow-right" size={16} />
+              </a>
             </div>
             <div className="catalogue-hero-image">
               <Image
-                src={cakeCounter}
-                alt="Chocolate and peach cakes lined up on the Urban Slice counter"
-                fill
-                placeholder="blur"
+                src={cakeLineup}
+                alt="Six Urban Slice cakes lined up together: chocolate, cherry, grape, white and gold, chocolate shavings and peach"
                 loading="eager"
                 fetchPriority="high"
-                sizes="(max-width: 900px) 110vw, 50vw"
+                sizes="(max-width: 760px) 170vw, (max-width: 1400px) 92vw, 1240px"
               />
             </div>
           </section>
@@ -84,7 +76,7 @@ export default function Catalogue() {
             <p>Tell us what you&apos;re celebrating and we&apos;ll help you find the right cake and flavour.</p>
             <div className="catalogue-enquiry-actions">
               <a
-                className="button button-accent"
+                className="button button-accent button-wine"
                 {...whatsapp("Hello Urban Slice, I have a cake idea I would love to discuss.")}
               >
                 Start on WhatsApp <Icon name="arrow-right" size={16} />
@@ -95,13 +87,7 @@ export default function Catalogue() {
             </div>
           </section>
 
-          <footer className="site-footer catalogue-footer">
-            <LogoLink href="/" footer />
-            <span>2026 © URBAN SLICE CAKES</span>
-            <Link className="catalogue-footer-contact" href="/#contact">
-              Contact us <Icon name="arrow-up-right" size={14} />
-            </Link>
-          </footer>
+          <SiteFooter />
         </main>
       </ViewTransition>
     </>

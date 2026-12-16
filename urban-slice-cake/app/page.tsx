@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { FlavourSection, OccasionGrid, OrderingSection, SignatureSection } from "@/components/cake-sections";
 import { Icon } from "@/components/icons";
-import { LogoLink, SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { VisitMap } from "@/components/visit-map";
 import { orderMessage, site, whatsapp } from "@/lib/site";
 import contactCake from "@/public/contact-cake.webp";
@@ -19,7 +20,7 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-const FEATURE_SIZES = "(max-width: 900px) 84vw, 40vw";
+const FEATURE_SIZES = "(max-width: 900px) 100vw, 54vw";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -84,7 +85,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="occasion-feature section-wrap" id="story">
+          <section className="occasion-feature" id="story">
             <div className="feature-photo">
               <div className="feature-image-wrap">
                 <Image
@@ -124,7 +125,7 @@ export default function Home() {
 
           <FlavourSection copy="Pick a favourite and ask us about it; we'll confirm what's available for your cake design." />
 
-          <section className="occasion-feature team-feature section-wrap" aria-labelledby="team-title">
+          <section className="occasion-feature team-feature" aria-labelledby="team-title">
             <div className="feature-photo">
               <div className="feature-image-wrap">
                 <Image
@@ -139,7 +140,7 @@ export default function Home() {
             <div className="feature-copy">
               <h2 id="team-title">Meet the people behind every slice.</h2>
               <p>
-                Come and say hello at our shop on Zanzibar Road, South B, or send us a message and we&apos;ll help you plan your
+                Come and say hello at our shop on Zanzibar Road, South&nbsp;B, or send us a message and we&apos;ll help you plan your
                 cake.
               </p>
               <Link className="text-link" href="/catalogue">
@@ -203,18 +204,7 @@ export default function Home() {
             </div>
           </section>
 
-          <footer className="site-footer">
-            <LogoLink href="#top" footer />
-            <span>2026 © URBAN SLICE CAKES</span>
-            <div className="footer-socials">
-              <a className="social-link footer-social" href={site.facebook} target="_blank" rel="noopener noreferrer">
-                Facebook <Icon name="arrow-up-right" size={15} />
-              </a>
-              <a className="social-link footer-social" href={site.instagram} target="_blank" rel="noopener noreferrer">
-                Instagram <Icon name="arrow-up-right" size={15} />
-              </a>
-            </div>
-          </footer>
+          <SiteFooter />
         </main>
       </ViewTransition>
     </>

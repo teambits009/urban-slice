@@ -21,6 +21,8 @@ const TARGETS = [
   ".gallery-wall li",
   ".gallery-occasions>*",
   ".catalogue-enquiry>*",
+  ".footer-columns>*",
+  ".footer-word",
 ].join(",");
 
 /**
